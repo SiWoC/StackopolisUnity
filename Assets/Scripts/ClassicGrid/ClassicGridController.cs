@@ -23,12 +23,15 @@ namespace SiWoC.Stackopolis.ClassicGrid
         [SerializeField] Toggle officeToggle;
         [SerializeField] Toggle luxuryToggle;
         [SerializeField] Image miniature;
-        [SerializeField] TMP_Text towerTypeText;
         [SerializeField] TMP_Text cityInfoText;
+        [SerializeField] GameObject towerTypePanel;
+        [SerializeField] TMP_Text towerTypeText;
         [SerializeField] GameObject placePanel;
+        [SerializeField] TMP_Text newTowerInfoText;
+        [SerializeField] GameObject currentTowerInfoPanel;
+        [SerializeField] TMP_Text currentTowerInfoText;
         [SerializeField] GameObject confirmScrapPanel;
         [SerializeField] TMP_Text confirmScrapText;
-        [SerializeField] TMP_Text pendingInfoText;
         [SerializeField] Button goButton;
         [SerializeField] Button yesScrapButton;
         [SerializeField] Button dontScrapButton;
@@ -42,7 +45,7 @@ namespace SiWoC.Stackopolis.ClassicGrid
         ConfirmScrapKind confirmKind;
         GridCell pendingReplaceCell;
         string cityInfoFormat = "City population: {0}";
-        string pendingInfoFormat = "Tower type: {0}\nPopulation: {1}\nEfficiency: {2:P0}";
+        string towerInfoFormat = "Tower type: {0}\nPopulation: {1}\nEfficiency: {2:P0}";
         string confirmScrapNewText = "Are you sure you want to scrap this new tower?";
         string confirmScrapExistingFormat = "Are you sure you want place your new tower here and scrap the existing tower?\nThis will take the city population\nfrom {0} to {1}.";
 
@@ -68,6 +71,7 @@ namespace SiWoC.Stackopolis.ClassicGrid
                 return;
 
             selectedTowerType = TowerType.Residential;
+            ShowTowerTypePanel();
             RefreshTypePresentation(selectedTowerType);
             RefreshPlacementIndicators();
         }
@@ -78,6 +82,7 @@ namespace SiWoC.Stackopolis.ClassicGrid
                 return;
 
             selectedTowerType = TowerType.Commercial;
+            ShowTowerTypePanel();
             RefreshTypePresentation(selectedTowerType);
             RefreshPlacementIndicators();
         }
@@ -88,6 +93,7 @@ namespace SiWoC.Stackopolis.ClassicGrid
                 return;
 
             selectedTowerType = TowerType.Office;
+            ShowTowerTypePanel();
             RefreshTypePresentation(selectedTowerType);
             RefreshPlacementIndicators();
         }
@@ -98,8 +104,15 @@ namespace SiWoC.Stackopolis.ClassicGrid
                 return;
 
             selectedTowerType = TowerType.Luxury;
+            ShowTowerTypePanel();
             RefreshTypePresentation(selectedTowerType);
             RefreshPlacementIndicators();
+        }
+
+        public void OnCurrentInfoClick()
+        {
+            ShowTowerTypePanel();
+            RefreshTypePresentation(selectedTowerType);
         }
 
         public void OnGo()
@@ -146,7 +159,10 @@ namespace SiWoC.Stackopolis.ClassicGrid
         void OnCellClicked(GridCell cell)
         {
             if (!placing)
+            {
+                ShowExistingTowerInfo(cell);
                 return;
+            }
 
             PendingTower pending = BuildSession.Instance.PendingTower;
             if (!rules.CanPlace(pending.TowerType, cell.X, cell.Y, city))
@@ -160,6 +176,18 @@ namespace SiWoC.Stackopolis.ClassicGrid
             }
 
             PlacePendingOn(cell);
+        }
+
+        void ShowExistingTowerInfo(GridCell cell)
+        {
+            CityState.Lot lot = city.GetLot(cell.X, cell.Y);
+            if (!lot.Occupied)
+                return;
+
+            PendingTower info = new PendingTower(lot.TowerType, lot.Floors, lot.Population, lot.HasRoof);
+            miniature.sprite = visuals.Miniature(lot.TowerType);
+            currentTowerInfoText.text = string.Format(towerInfoFormat, info.TowerType, info.Population, info.Efficiency);
+            ShowCurrentTowerInfoPanel();
         }
 
         void PlacePendingOn(GridCell cell)
@@ -229,11 +257,11 @@ namespace SiWoC.Stackopolis.ClassicGrid
             selectedTowerType = pending.TowerType;
 
             SetTypeToggleOn(pending.TowerType);
-            pendingInfoText.text = string.Format(pendingInfoFormat, pending.TowerType, pending.Population, pending.Efficiency);
+            newTowerInfoText.text = string.Format(towerInfoFormat, pending.TowerType, pending.Population, pending.Efficiency);
 
             SetTypeTogglesInteractable(false);
             goButton.interactable = false;
-            placePanel.SetActive(true);
+            ShowPlacePanel();
 
             RefreshTypePresentation(pending.TowerType);
             RefreshCityInfo();
@@ -244,7 +272,7 @@ namespace SiWoC.Stackopolis.ClassicGrid
         {
             placing = false;
             HideConfirmScrap();
-            placePanel.SetActive(false);
+            ShowTowerTypePanel();
 
             RefreshTypeToggles();
             SetTypeTogglesInteractable(true);
@@ -254,6 +282,27 @@ namespace SiWoC.Stackopolis.ClassicGrid
             RefreshTypePresentation(selectedTowerType);
             RefreshCityInfo();
             RefreshPlacementIndicators();
+        }
+
+        void ShowTowerTypePanel()
+        {
+            towerTypePanel.SetActive(true);
+            placePanel.SetActive(false);
+            currentTowerInfoPanel.SetActive(false);
+        }
+
+        void ShowPlacePanel()
+        {
+            towerTypePanel.SetActive(false);
+            placePanel.SetActive(true);
+            currentTowerInfoPanel.SetActive(false);
+        }
+
+        void ShowCurrentTowerInfoPanel()
+        {
+            towerTypePanel.SetActive(false);
+            placePanel.SetActive(false);
+            currentTowerInfoPanel.SetActive(true);
         }
 
         void RefreshTypePresentation(TowerType towerType)

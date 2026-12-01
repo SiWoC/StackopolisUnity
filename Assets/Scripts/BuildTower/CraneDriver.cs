@@ -47,11 +47,6 @@ namespace SiWoC.Stackopolis.BuildTower
         [SerializeField] float settleDwellTime = 0.2f;
         [SerializeField] float contactSettleDelay = 0.25f;
         [SerializeField] float settleTimeout = 2f;
-        [Tooltip("Classic: middles to place after the bottom before the roof.")]
-        [SerializeField] int residentialMiddleCount = 10;
-        [SerializeField] int commercialMiddleCount = 20;
-        [SerializeField] int officeMiddleCount = 30;
-        [SerializeField] int luxuryMiddleCount = 40;
 
         Phase phase;
         float coastAngle;
@@ -395,25 +390,20 @@ namespace SiWoC.Stackopolis.BuildTower
         Block CreateNextBlock()
         {
             if (BuildSession.Instance.GameMode == GameMode.Classic
-                && buildingSite.Status.Floors >= 1 + ClassicMiddleCount())
+                && buildingSite.Status.Floors
+                    >= 1 + ClassicTowerRules.MiddleCount(BuildSession.Instance.TowerTypeToBuild))
                 return blockFactory.CreateRoof();
 
             return blockFactory.CreateMiddle();
         }
 
-        int ClassicMiddleCount() => BuildSession.Instance.TowerTypeToBuild switch
-        {
-            TowerType.Residential => residentialMiddleCount,
-            TowerType.Commercial => commercialMiddleCount,
-            TowerType.Office => officeMiddleCount,
-            TowerType.Luxury => luxuryMiddleCount,
-            _ => residentialMiddleCount
-        };
-
         void Attach(Block block)
         {
             heldBlock = block;
             ShowCable();
+
+            if (block.type == BlockType.Roof)
+                buildingSite.ClearBonusStreak();
 
             Transform hangPoint = block.type == BlockType.Roof ? roofHangPoint : floorHangPoint;
             Transform blockHang = block.transform.Find("Hang");

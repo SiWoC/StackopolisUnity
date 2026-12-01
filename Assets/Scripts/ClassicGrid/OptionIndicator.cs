@@ -25,7 +25,8 @@ namespace SiWoC.Stackopolis.ClassicGrid
 
         public void Hide()
         {
-            gameObject.SetActive(false);
+            gameObject.SetActive(true);
+            Apply(0f);
         }
 
         public void OnPointerClick(PointerEventData eventData)

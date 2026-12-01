@@ -1,3 +1,5 @@
+using System;
+
 namespace SiWoC.Stackopolis.Globals
 {
     /// <summary>
@@ -5,6 +7,10 @@ namespace SiWoC.Stackopolis.Globals
     /// </summary>
     public readonly struct PendingTower
     {
+        // Match BuildingSite perfectPopulation / maxPerfectPopulation defaults (Infinite + Classic).
+        const int PerfectPopulation = 10;
+        const int MaxPerfectPopulation = 20;
+
         public readonly TowerType TowerType;
         public readonly int Floors;
         public readonly int Population;
@@ -19,8 +25,8 @@ namespace SiWoC.Stackopolis.Globals
         }
 
         /// <summary>
-        /// Population relative to a perfect Classic tower of this type (0..1).
-        /// Max = (1 bottom + middle count) × perfect population 10; roof does not score.
+        /// Population relative to an ultimate Classic tower of this type (0..1).
+        /// Max = bottom at perfect pop plus middles on an unbroken speed streak; roof does not score.
         /// </summary>
         public float Efficiency
         {
@@ -31,13 +37,25 @@ namespace SiWoC.Stackopolis.Globals
             }
         }
 
-        public static int MaxPopulation(TowerType towerType) => towerType switch
+        public static int MaxPopulation(TowerType towerType) =>
+            MaxPopulationForMiddles(
+                ClassicTowerRules.MiddleCount(towerType),
+                PerfectPopulation,
+                MaxPerfectPopulation);
+
+        /// <summary>
+        /// Bottom at <paramref name="perfectPopulation"/> + streak awards per middle
+        /// (<paramref name="perfectPopulation"/>, +1, … capped at <paramref name="maxPerfectPopulation"/>).
+        /// </summary>
+        public static int MaxPopulationForMiddles(
+            int middleCount,
+            int perfectPopulation,
+            int maxPerfectPopulation)
         {
-            TowerType.Residential => 110,
-            TowerType.Commercial => 210,
-            TowerType.Office => 310,
-            TowerType.Luxury => 410,
-            _ => 110
-        };
+            int sum = perfectPopulation;
+            for (int i = 0; i < middleCount; i++)
+                sum += Math.Min(perfectPopulation + i, maxPerfectPopulation);
+            return sum;
+        }
     }
 }

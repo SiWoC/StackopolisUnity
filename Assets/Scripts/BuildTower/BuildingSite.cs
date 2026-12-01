@@ -37,12 +37,21 @@ namespace SiWoC.Stackopolis.BuildTower
         [SerializeField] PopulationSpawner populationSpawner;
         [Tooltip("Center offset, as a fraction of the floor width, that scores edgePopulation.")]
         [SerializeField] float edgeOverhang = 0.5f;
+        [Header("Perfect bonus streak")]
+        [Tooltip("Seconds after a scoring perfect to land another and keep the population bonus.")]
+        [SerializeField] float bonusStreakDuration = 5f;
+        [Tooltip("Cap for a perfect award while the speed bonus is climbing (10, 11, …).")]
+        [SerializeField] int maxPerfectPopulation = 20;
+        [SerializeField] PerfectConfettiBurst perfectConfetti;
+
+        [Header("Limits and Counters")]
         [SerializeField] int fallenLimit = 3;
         [SerializeField] float metersPerFloor = 3f;
         [SerializeField] int swayTopCount = 5;
         [SerializeField] int swayGrowEvery = 7;
         [SerializeField] Collider2D dropZone;
         [SerializeField] float collapseQuietWindow = 0.3f;
+        
         [Header("Landing")]
         [Tooltip("2D source (Spatial Blend 0). Play On Awake off.")]
         [SerializeField] AudioSource landingSource;
@@ -54,8 +63,6 @@ namespace SiWoC.Stackopolis.BuildTower
         [SerializeField] AudioClip landingAfterFalling;
         [Tooltip("Flat when the absolute angle is under this.")]
         [SerializeField] float levelAngle = 2f;
-        [Header("Perfect Confetti")]
-        [SerializeField] PerfectConfettiBurst perfectConfetti;
 
         readonly List<Block> tower = new List<Block>();
         readonly HashSet<Block> pendingFallen = new HashSet<Block>();
@@ -74,20 +81,47 @@ namespace SiWoC.Stackopolis.BuildTower
         readonly HashSet<Block> collapsePlayed = new HashSet<Block>();
         float collapseBusyUntil;
         readonly List<ContactPoint2D> contacts = new List<ContactPoint2D>();
+        int bonusExtra;
+        float bonusStreakRemaining;
+        int accuracyPerfectCount;
 
         public bool GameOver => gameOver;
         public bool Finished => finished;
         public float MetersPerFloor => metersPerFloor;
         public TowerStatus Status => BuildStatus();
         public Block Top => tower.Count > 0 ? tower[tower.Count - 1] : null;
+        /// <summary>Speed bonus window is counting down (slider visible).</summary>
+        public bool BonusStreakActive => bonusStreakRemaining > 0f;
+        /// <summary>0..1 fill for the bonus streak timer slider.</summary>
+        public float BonusStreakNormalized =>
+            bonusStreakDuration > 0f ? Mathf.Clamp01(bonusStreakRemaining / bonusStreakDuration) : 0f;
+        /// <summary>Extra population on the next perfect (1..10 while the streak is active).</summary>
+        public int BonusStreakBonus => bonusExtra;
+        /// <summary>Consecutive perfect landings for accuracy badges. Non-perfect zeros this; timer expiry does not.</summary>
+        public int AccuracyPerfectCount => accuracyPerfectCount;
 
         Difficulty ActiveDifficulty => BuildSession.Instance.EffectiveDifficulty;
         public event Action<TowerStatus> StatusChanged;
+        /// <summary>Raised when a perfect floor gets extra population; world point is seam center.</summary>
+        public event Action<Vector3, int> PerfectBonusAwarded;
         public event Action CollapseSettled;
 
         void Awake()
         {
             ResetSwayProgress();
+        }
+
+        void Update()
+        {
+            if (bonusStreakRemaining <= 0f)
+                return;
+
+            bonusStreakRemaining -= Time.deltaTime;
+            if (bonusStreakRemaining > 0f)
+                return;
+
+            bonusStreakRemaining = 0f;
+            bonusExtra = 0;
         }
 
         public void Reset()
@@ -115,6 +149,8 @@ namespace SiWoC.Stackopolis.BuildTower
             collapsePlayed.Clear();
             collapseBusyUntil = 0f;
             ResetSwayProgress();
+            ClearBonusStreak();
+            accuracyPerfectCount = 0;
 
             // Cleanup stray fallen blocks
             Block[] blocks = FindObjectsByType<Block>();
@@ -123,6 +159,15 @@ namespace SiWoC.Stackopolis.BuildTower
 
             populationSpawner.Clear();
             StatusChanged?.Invoke(BuildStatus());
+        }
+
+        /// <summary>
+        /// Ends the speed bonus window (e.g. roof is swinging). Accuracy count is unchanged.
+        /// </summary>
+        public void ClearBonusStreak()
+        {
+            bonusStreakRemaining = 0f;
+            bonusExtra = 0;
         }
 
         /// <summary>
@@ -175,10 +220,24 @@ namespace SiWoC.Stackopolis.BuildTower
 
                 Collider2D support = under ? under.GetComponent<Collider2D>() : dropZone;
                 int gained = PopulationFor(block, support);
+                if (block.perfect)
+                {
+                    accuracyPerfectCount++;
+                    if (block.type != BlockType.Roof)
+                    {
+                        gained = TakePerfectBonusPopulation();
+                        RecordPerfectBonusAward(block, under, gained);
+                    }
+                }
+                else
+                {
+                    accuracyPerfectCount = 0;
+                }
+
                 population += gained;
                 if (gained > 0)
                     populationSpawner.Spawn(block, gained);
-                Debug.Log($"Tower add {block.name} {block.type} perfect={block.perfect} count={tower.Count + 1} fallen={fallenFloors} population={population}", block);
+                Debug.Log($"Tower add {block.name} {block.type} perfect={block.perfect} accuracy={accuracyPerfectCount} bonusExtra={bonusExtra} count={tower.Count + 1} fallen={fallenFloors} population={population}", block);
                 tower.Add(block);
                 block.FellBelowValidY += OnBlockFellBelowValidY;
                 block.ArmInTower(under, dropZone.bounds.min.y, supportOverlap);
@@ -574,6 +633,9 @@ namespace SiWoC.Stackopolis.BuildTower
 
         void InterruptPerfectRun()
         {
+            accuracyPerfectCount = 0;
+            ClearBonusStreak();
+
             if (ActiveDifficulty == Difficulty.Hard)
                 return;
 
@@ -717,6 +779,33 @@ namespace SiWoC.Stackopolis.BuildTower
 
             float t = Mathf.InverseLerp(perfectSlack, edgeOffset, offset);
             return Mathf.FloorToInt(Mathf.Lerp(perfectPopulation, edgePopulation, t));
+        }
+
+        /// <summary>
+        /// Perfect floor award with speed bonus, then refresh the 3s window and bump bonus for the next perfect.
+        /// </summary>
+        int TakePerfectBonusPopulation()
+        {
+            int award = Mathf.Min(perfectPopulation + bonusExtra, maxPerfectPopulation);
+            bonusStreakRemaining = bonusStreakDuration;
+            int maxExtra = Mathf.Max(0, maxPerfectPopulation - perfectPopulation);
+            bonusExtra = Mathf.Min(bonusExtra + 1, maxExtra);
+            return award;
+        }
+
+        void RecordPerfectBonusAward(Block placed, Block under, int awardedPopulation)
+        {
+            int receivedBonus = Mathf.Max(0, awardedPopulation - perfectPopulation);
+            if (receivedBonus <= 0 || under == null || placed == null)
+                return;
+
+            Collider2D above = placed.GetComponent<Collider2D>();
+            Collider2D below = under.GetComponent<Collider2D>();
+            float leftX = Mathf.Max(above.bounds.min.x, below.bounds.min.x);
+            float rightX = Mathf.Min(above.bounds.max.x, below.bounds.max.x);
+            float seamY = below.bounds.max.y;
+            Vector3 seamCenter = new Vector3((leftX + rightX) * 0.5f, seamY, 0f);
+            PerfectBonusAwarded?.Invoke(seamCenter, receivedBonus);
         }
 
         bool IsPerfect(Block block, Block under)

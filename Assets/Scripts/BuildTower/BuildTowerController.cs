@@ -1,6 +1,7 @@
 using SiWoC.Stackopolis.Globals;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace SiWoC.Stackopolis.BuildTower
 {
@@ -21,9 +22,20 @@ namespace SiWoC.Stackopolis.BuildTower
         [SerializeField] TMP_Text heightText;
         [SerializeField] TMP_Text difficultyText;
         [SerializeField] GameObject[] backupBlocks;
+        [SerializeField] GameObject perfectStreakPanel;
+        [SerializeField] Slider perfectStreakTimer;
+        [SerializeField] Slider perfectStreakBonusCounter;
+        [SerializeField] TMP_Text populationBonusText;
+        [SerializeField] TMP_Text populationBonusNotification;
+        [SerializeField] float populationBonusNotificationYOffset = 0.25f;
+        [SerializeField] float populationBonusNotificationDuration = 0.8f;
 
         string heightFormat;
         string highScoreFormat;
+        string populationBonusTextFormat;
+        string populationBonusNotificationFormat;
+        float populationBonusNotificationX;
+        float populationBonusNotificationHideAt;
 
         void Awake()
         {
@@ -32,6 +44,11 @@ namespace SiWoC.Stackopolis.BuildTower
 
             heightFormat = heightText.text;
             highScoreFormat = highScoreText.text;
+            populationBonusTextFormat = populationBonusText ? populationBonusText.text : "Perfect streak bonus +{0}";
+            populationBonusNotificationFormat = populationBonusNotification ? populationBonusNotification.text : "Streak bonus +{0}";
+            populationBonusNotificationX = populationBonusNotification
+                ? populationBonusNotification.rectTransform.anchoredPosition.x
+                : 0f;
             difficultyText.text = BuildSession.Instance.EffectiveDifficulty.ToString();
             RefreshHighScoreText();
         }
@@ -39,12 +56,16 @@ namespace SiWoC.Stackopolis.BuildTower
         void OnEnable()
         {
             buildingSite.StatusChanged += OnTowerStatusChanged;
+            buildingSite.PerfectBonusAwarded += OnPerfectBonusAwarded;
         }
 
         void OnDisable()
         {
             if (buildingSite)
+            {
                 buildingSite.StatusChanged -= OnTowerStatusChanged;
+                buildingSite.PerfectBonusAwarded -= OnPerfectBonusAwarded;
+            }
         }
 
         void Start()
@@ -63,7 +84,20 @@ namespace SiWoC.Stackopolis.BuildTower
                 finishActionButtonText.text = "Place Tower";
                 highScorePanel.SetActive(false);
             }
+            HidePerfectStreakPanel();
+            HidePopulationBonusNotification();
             OnTowerStatusChanged(buildingSite.Status);
+        }
+
+        void Update()
+        {
+            RefreshPerfectStreakPanel();
+            if (populationBonusNotification
+                && populationBonusNotification.gameObject.activeSelf
+                && Time.time >= populationBonusNotificationHideAt)
+            {
+                populationBonusNotification.gameObject.SetActive(false);
+            }
         }
 
         public void OnStart()
@@ -77,6 +111,8 @@ namespace SiWoC.Stackopolis.BuildTower
             cameraFollow.ResetFollow();
             backgroundSkyStack.ResetStack();
             ambientFlyerSpawner.ResetSpawn();
+            HidePerfectStreakPanel();
+            HidePopulationBonusNotification();
             craneDriver.Begin();
         }
 
@@ -150,6 +186,75 @@ namespace SiWoC.Stackopolis.BuildTower
             int meters = Mathf.RoundToInt(floors * buildingSite.MetersPerFloor);
             int population = Settings.GetHighScorePopulation(difficulty);
             highScoreText.text = string.Format(highScoreFormat, floors, meters, population);
+        }
+
+        void RefreshPerfectStreakPanel()
+        {
+            bool active = buildingSite.BonusStreakActive;
+            if (perfectStreakPanel.activeSelf != active)
+                perfectStreakPanel.SetActive(active);
+
+            if (!active)
+                return;
+
+            perfectStreakTimer.value = buildingSite.BonusStreakNormalized;
+            perfectStreakBonusCounter.value = buildingSite.BonusStreakBonus;
+            if (populationBonusText)
+                populationBonusText.text = string.Format(populationBonusTextFormat, buildingSite.BonusStreakBonus);
+        }
+
+        void HidePerfectStreakPanel()
+        {
+            perfectStreakPanel.SetActive(false);
+        }
+
+        void OnPerfectBonusAwarded(Vector3 seamWorldPoint, int receivedBonus)
+        {
+            ShowPopulationBonusNotification(seamWorldPoint, receivedBonus);
+        }
+
+        void ShowPopulationBonusNotification(Vector3 seamWorldPoint, int receivedBonus)
+        {
+            if (receivedBonus <= 0)
+                return;
+
+            if (!TryWorldToCanvasPoint(
+                    seamWorldPoint + Vector3.up * populationBonusNotificationYOffset,
+                    out Vector2 anchoredPosition))
+            {
+                return;
+            }
+
+            anchoredPosition.x = populationBonusNotificationX;
+            populationBonusNotification.rectTransform.anchoredPosition = anchoredPosition;
+            populationBonusNotification.text = string.Format(populationBonusNotificationFormat, receivedBonus);
+            populationBonusNotification.gameObject.SetActive(true);
+            populationBonusNotificationHideAt = Time.time + populationBonusNotificationDuration;
+        }
+
+        bool TryWorldToCanvasPoint(Vector3 worldPoint, out Vector2 anchoredPosition)
+        {
+            anchoredPosition = default;
+            Canvas canvas = populationBonusNotification.canvas;
+            if (!canvas)
+                return false;
+
+            RectTransform canvasRect = canvas.transform as RectTransform;
+            Camera worldCamera = Camera.main;
+            Vector3 screenPoint = worldCamera ? worldCamera.WorldToScreenPoint(worldPoint) : Vector3.zero;
+            Camera uiCamera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+            return RectTransformUtility.ScreenPointToLocalPointInRectangle(
+                canvasRect,
+                screenPoint,
+                uiCamera,
+                out anchoredPosition);
+        }
+
+        void HidePopulationBonusNotification()
+        {
+            populationBonusNotificationHideAt = 0f;
+            if (populationBonusNotification)
+                populationBonusNotification.gameObject.SetActive(false);
         }
     }
 }
