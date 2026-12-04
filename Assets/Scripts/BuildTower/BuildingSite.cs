@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using SiWoC.Stackopolis.Globals;
+using SiWoC.Stackopolis.Rewards;
 using UnityEngine;
 
 namespace SiWoC.Stackopolis.BuildTower
@@ -29,7 +30,7 @@ namespace SiWoC.Stackopolis.BuildTower
 
     public class BuildingSite : MonoBehaviour
     {
-        [SerializeField] float perfectSlack = 0.1f;
+        [SerializeField] float perfectSlack = 0.11f;
         [SerializeField] float supportOverlap = 0.4f;
         [Header("Population")]
         [SerializeField] int perfectPopulation = 10;
@@ -223,6 +224,7 @@ namespace SiWoC.Stackopolis.BuildTower
                 if (block.perfect)
                 {
                     accuracyPerfectCount++;
+                    RewardsService.Instance.ReportPerfectStreak(accuracyPerfectCount);
                     if (block.type != BlockType.Roof)
                     {
                         gained = TakePerfectBonusPopulation();

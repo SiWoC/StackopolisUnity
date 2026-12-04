@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 960135767f472fb47905eeb0498a182d, type: 3}
+  m_Name: DukeOfDemolish
+  m_EditorClassIdentifier: Assembly-CSharp::SiWoC.Stackopolis.Rewards.BadgeDefinition
+  id: duke-of-demolish
+  title: Duke of Demolish
+  description: Scrap 10 buildings
+  hideDescription: 0
+  icon: {fileID: 21300000, guid: 5bc987b66d497304480d752d0c08adbf, type: 3}
+  ruleKind: 4
+  intThreshold: 10
+  floatThreshold: 0
+  towerType: 0

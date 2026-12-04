@@ -41,7 +41,8 @@ namespace SiWoC.Stackopolis.BuildTower
             transform.localScale = scale;
 
             animator.runtimeAnimatorController = look;
-            // No sprite until the Animator samples; force the first frame before measuring.
+            // Random phase so a group doesn't swing in sync; sample before measuring height.
+            animator.Play(0, 0, Random.Range(0f, 1f));
             animator.Update(0f);
 
             PlaceFullyOffScreen(viewCamera, edgeMargin);

@@ -8,14 +8,17 @@ namespace SiWoC.Stackopolis.MainMenu
     {
         [SerializeField] string buildTowerSceneName = "BuildTower";
         [SerializeField] string classicGridSceneName = "ClassicGrid";
+        [SerializeField] string rewardsSceneName = "Rewards";
         [SerializeField] GameObject difficultyBlur;
         [SerializeField] Toggle difficultyEasy;
         [SerializeField] Toggle difficultyMedium;
         [SerializeField] Toggle difficultyHard;
+        [SerializeField] GameObject newRewardsDecoration;
 
         void Start()
         {
             difficultyBlur.SetActive(false);
+            newRewardsDecoration.SetActive(Settings.AnyNewBadges());
             SyncDifficultyToggles();
         }
 
@@ -50,6 +53,11 @@ namespace SiWoC.Stackopolis.MainMenu
         {
             BuildSession.Instance.PrepareClassic();
             GameFlow.Instance.Forward(classicGridSceneName);
+        }
+
+        public void OnRewards()
+        {
+            GameFlow.Instance.Forward(rewardsSceneName);
         }
 
         public void OnGo()

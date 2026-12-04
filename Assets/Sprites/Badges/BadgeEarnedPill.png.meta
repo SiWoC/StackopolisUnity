@@ -1,0 +1,522 @@
+fileFormatVersion: 2
+guid: 6b2ce38177ba8eb4381c11fc34b2ad2e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8530185497426865276
+    second: BadgeEarnedPill_0
+  - first:
+      213: -5235473992066817807
+    second: BadgeEarnedPill_1
+  - first:
+      213: 2016180027345526044
+    second: BadgeEarnedPill_2
+  - first:
+      213: -9036737797710033873
+    second: BadgeEarnedPill_3
+  - first:
+      213: 2106566390460642100
+    second: BadgeEarnedPill_4
+  - first:
+      213: -5694393749301502250
+    second: BadgeEarnedPill_5
+  - first:
+      213: -584915013437933647
+    second: BadgeEarnedPill_6
+  - first:
+      213: -1695816810932823602
+    second: BadgeEarnedPill_7
+  - first:
+      213: -788564230981288931
+    second: BadgeEarnedPill_8
+  - first:
+      213: 6715708811815592243
+    second: BadgeEarnedPill_9
+  - first:
+      213: -3772757318940586855
+    second: BadgeEarnedPill_10
+  - first:
+      213: 3268197597460680205
+    second: BadgeEarnedPill_11
+  - first:
+      213: 7788507159512427552
+    second: BadgeEarnedPill_12
+  - first:
+      213: 24149077277143944
+    second: BadgeEarnedPill_13
+  - first:
+      213: -4450723584681053935
+    second: BadgeEarnedPill_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BadgeEarnedPill_0
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 16
+        width: 816
+        height: 398
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 483dea52c71be9980800000000000000
+      internalID: -8530185497426865276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BadgeEarnedPill_1
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 405
+        width: 24
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f0af08942cd757b0800000000000000
+      internalID: -5235473992066817807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BadgeEarnedPill_2
+      rect:
+        serializedVersion: 2
+        x: 708
+        y: 414
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1dda2d7d09eafb10800000000000000
+      internalID: 2016180027345526044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BadgeEarnedPill_3
+      rect:
+        serializedVersion: 2
+        x: 757
+        y: 399
+        width: 23
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2cc5270ade079280800000000000000
+      internalID: -9036737797710033873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BadgeEarnedPill_4
+      rect:
+        serializedVersion: 2
+        x: 795
+        y: 357
+        width: 52
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 433fe2798f60c3d10800000000000000
+      internalID: 2106566390460642100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BadgeEarnedPill_5
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 331
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dedda12e0379f0b0800000000000000
+      internalID: -5694393749301502250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BadgeEarnedPill_6
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 327
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b73d30f4e6f1e7f0800000000000000
+      internalID: -584915013437933647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BadgeEarnedPill_7
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 304
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec99634689f3778e0800000000000000
+      internalID: -1695816810932823602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BadgeEarnedPill_8
+      rect:
+        serializedVersion: 2
+        x: 837
+        y: 278
+        width: 23
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1cf7c982057e05f0800000000000000
+      internalID: -788564230981288931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BadgeEarnedPill_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 135
+        width: 22
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 331aa3f359df23d50800000000000000
+      internalID: 6715708811815592243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BadgeEarnedPill_10
+      rect:
+        serializedVersion: 2
+        x: 836
+        y: 124
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99c8ac4153974abc0800000000000000
+      internalID: -3772757318940586855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BadgeEarnedPill_11
+      rect:
+        serializedVersion: 2
+        x: 817
+        y: 70
+        width: 25
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0ecd643668fa5d20800000000000000
+      internalID: 3268197597460680205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BadgeEarnedPill_12
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 15
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02c235d0ff5561c60800000000000000
+      internalID: 7788507159512427552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BadgeEarnedPill_13
+      rect:
+        serializedVersion: 2
+        x: 730
+        y: 3
+        width: 23
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 883f1c4357bc55000800000000000000
+      internalID: 24149077277143944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BadgeEarnedPill_14
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 0
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 111f1ad0b7adb32c0800000000000000
+      internalID: -4450723584681053935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      BadgeEarnedPill_0: -8530185497426865276
+      BadgeEarnedPill_1: -5235473992066817807
+      BadgeEarnedPill_10: -3772757318940586855
+      BadgeEarnedPill_11: 3268197597460680205
+      BadgeEarnedPill_12: 7788507159512427552
+      BadgeEarnedPill_13: 24149077277143944
+      BadgeEarnedPill_14: -4450723584681053935
+      BadgeEarnedPill_2: 2016180027345526044
+      BadgeEarnedPill_3: -9036737797710033873
+      BadgeEarnedPill_4: 2106566390460642100
+      BadgeEarnedPill_5: -5694393749301502250
+      BadgeEarnedPill_6: -584915013437933647
+      BadgeEarnedPill_7: -1695816810932823602
+      BadgeEarnedPill_8: -788564230981288931
+      BadgeEarnedPill_9: 6715708811815592243
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

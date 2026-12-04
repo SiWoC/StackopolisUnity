@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 960135767f472fb47905eeb0498a182d, type: 3}
+  m_Name: EvictionArtist
+  m_EditorClassIdentifier: Assembly-CSharp::SiWoC.Stackopolis.Rewards.BadgeDefinition
+  id: eviction-artist
+  title: Eviction Artist
+  description: Scrap a tower with an efficiency of more than 80%
+  hideDescription: 1
+  icon: {fileID: 21300000, guid: e99c8c7ceaf38d544bd0af7e449d1c04, type: 3}
+  ruleKind: 5
+  intThreshold: 0
+  floatThreshold: 0.8
+  towerType: 0

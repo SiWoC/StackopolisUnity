@@ -1,4 +1,5 @@
 using SiWoC.Stackopolis.Globals;
+using SiWoC.Stackopolis.Rewards;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -29,6 +30,7 @@ namespace SiWoC.Stackopolis.BuildTower
         [SerializeField] TMP_Text populationBonusNotification;
         [SerializeField] float populationBonusNotificationYOffset = 0.25f;
         [SerializeField] float populationBonusNotificationDuration = 0.8f;
+        [SerializeField] ScalePulse badgeEarnedDecoration;
 
         string heightFormat;
         string highScoreFormat;
@@ -39,9 +41,6 @@ namespace SiWoC.Stackopolis.BuildTower
 
         void Awake()
         {
-            if (GameFlow.Instance == null || BuildSession.Instance == null)
-                Debug.LogError("GameFlow/BuildSession is missing. Play from the Boot scene.");
-
             heightFormat = heightText.text;
             highScoreFormat = highScoreText.text;
             populationBonusTextFormat = populationBonusText ? populationBonusText.text : "Perfect streak bonus +{0}";
@@ -57,6 +56,7 @@ namespace SiWoC.Stackopolis.BuildTower
         {
             buildingSite.StatusChanged += OnTowerStatusChanged;
             buildingSite.PerfectBonusAwarded += OnPerfectBonusAwarded;
+            RewardsService.Instance.BadgesEarned += OnBadgesEarned;
         }
 
         void OnDisable()
@@ -66,6 +66,8 @@ namespace SiWoC.Stackopolis.BuildTower
                 buildingSite.StatusChanged -= OnTowerStatusChanged;
                 buildingSite.PerfectBonusAwarded -= OnPerfectBonusAwarded;
             }
+
+            RewardsService.Instance.BadgesEarned -= OnBadgesEarned;
         }
 
         void Start()
@@ -86,6 +88,7 @@ namespace SiWoC.Stackopolis.BuildTower
             }
             HidePerfectStreakPanel();
             HidePopulationBonusNotification();
+            HideBadgeEarnedDecoration();
             OnTowerStatusChanged(buildingSite.Status);
         }
 
@@ -113,6 +116,7 @@ namespace SiWoC.Stackopolis.BuildTower
             ambientFlyerSpawner.ResetSpawn();
             HidePerfectStreakPanel();
             HidePopulationBonusNotification();
+            HideBadgeEarnedDecoration();
             craneDriver.Begin();
         }
 
@@ -255,6 +259,22 @@ namespace SiWoC.Stackopolis.BuildTower
             populationBonusNotificationHideAt = 0f;
             if (populationBonusNotification)
                 populationBonusNotification.gameObject.SetActive(false);
+        }
+
+        void OnBadgesEarned()
+        {
+            ShowBadgeEarnedDecoration();
+        }
+
+        void ShowBadgeEarnedDecoration()
+        {
+            badgeEarnedDecoration.gameObject.SetActive(true);
+            badgeEarnedDecoration.Pulse();
+        }
+
+        void HideBadgeEarnedDecoration()
+        {
+            badgeEarnedDecoration.gameObject.SetActive(false);
         }
     }
 }

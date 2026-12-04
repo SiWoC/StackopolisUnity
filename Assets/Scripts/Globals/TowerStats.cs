@@ -3,9 +3,9 @@ using System;
 namespace SiWoC.Stackopolis.Globals
 {
     /// <summary>
-    /// Classic tower waiting to be placed or scrapped on the city grid.
+    /// Floors / population / roof for a Classic tower (pending or placed), plus efficiency.
     /// </summary>
-    public readonly struct PendingTower
+    public readonly struct TowerStats
     {
         // Match BuildingSite perfectPopulation / maxPerfectPopulation defaults (Infinite + Classic).
         const int PerfectPopulation = 10;
@@ -16,7 +16,7 @@ namespace SiWoC.Stackopolis.Globals
         public readonly int Population;
         public readonly bool HasRoof;
 
-        public PendingTower(TowerType towerType, int floors, int population, bool hasRoof)
+        public TowerStats(TowerType towerType, int floors, int population, bool hasRoof)
         {
             TowerType = towerType;
             Floors = floors;

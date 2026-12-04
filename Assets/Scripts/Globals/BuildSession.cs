@@ -62,11 +62,11 @@ namespace SiWoC.Stackopolis.Globals
 
         public bool HasPendingTower { get; private set; }
 
-        public PendingTower PendingTower { get; private set; }
+        public TowerStats PendingTower { get; private set; }
 
         public void SetPendingTower(TowerType towerType, int floors, int population, bool hasRoof)
         {
-            PendingTower = new PendingTower(towerType, floors, population, hasRoof);
+            PendingTower = new TowerStats(towerType, floors, population, hasRoof);
             HasPendingTower = true;
             Settings.SaveClassicPending(towerType, floors, population, hasRoof);
         }
@@ -90,7 +90,7 @@ namespace SiWoC.Stackopolis.Globals
             DontDestroyOnLoad(gameObject);
             difficulty = Settings.GetDifficulty();
 
-            if (Settings.TryLoadClassicPending(out PendingTower pending))
+            if (Settings.TryLoadClassicPending(out TowerStats pending))
             {
                 PendingTower = pending;
                 HasPendingTower = true;

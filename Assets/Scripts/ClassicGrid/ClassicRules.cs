@@ -35,17 +35,10 @@ namespace SiWoC.Stackopolis.ClassicGrid
         /// </summary>
         public bool CanPlace(TowerType towerType, int x, int y, CityState city)
         {
-            Debug.Log($"CanPlace: {towerType}, {x}, {y}, {city.Population}");
-            Debug.Log($"InBounds: {city.InBounds(x, y)}");
             if (!city.InBounds(x, y))
                 return false;
-            Debug.Log($"IsUnlocked: {IsUnlocked(towerType, city.Population)}");
             if (!IsUnlocked(towerType, city.Population))
                 return false;
-            Debug.Log($"Occupied: {city.GetLot(x, y).Occupied}");
-            //if (city.GetLot(x, y).Occupied)
-            //    return false;
-            Debug.Log($"HasRequiredNeighbors: {HasRequiredNeighbors(towerType, x, y, city)}");
             return HasRequiredNeighbors(towerType, x, y, city);
         }
 

@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 1971554360}
   - component: {fileID: 1971554359}
   - component: {fileID: 1971554361}
+  - component: {fileID: 1971554362}
   m_Layer: 0
   m_Name: App
   m_TagString: Untagged
@@ -181,6 +182,28 @@ MonoBehaviour:
   towerTypeToBuild: 0
   difficulty: 2
   currentTheme: {fileID: 11400000, guid: 435807b282a9bf24d974acc3ccc946b3, type: 2}
+--- !u!114 &1971554362
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1971554358}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d70004f0cd62373458eb2f8552450f4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SiWoC.Stackopolis.Rewards.RewardsService
+  badges:
+  - {fileID: 11400000, guid: c04eac9fab2a5434db821fa2d61aab48, type: 2}
+  - {fileID: 11400000, guid: 3d1439f13f5815e47944a8cb73516ba6, type: 2}
+  - {fileID: 11400000, guid: c58fe5cf2e919a64a9dfa989870192da, type: 2}
+  - {fileID: 11400000, guid: 0640282986a5f5342901529a5fd56a97, type: 2}
+  - {fileID: 11400000, guid: acfeecc641ad07e42a4f9b24f260ddad, type: 2}
+  - {fileID: 11400000, guid: 2da244fac5a1a37469f351703bf2c54c, type: 2}
+  - {fileID: 11400000, guid: d8501ffb0691d1f4081b947eb3252263, type: 2}
+  - {fileID: 11400000, guid: 1385359202d5aeb469500bb62869529e, type: 2}
+  - {fileID: 11400000, guid: 01a473d329f4aaf4a8b5a96010d52a73, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

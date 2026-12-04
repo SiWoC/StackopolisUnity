@@ -1,4 +1,5 @@
 using SiWoC.Stackopolis.Globals;
+using SiWoC.Stackopolis.Rewards;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -35,9 +36,10 @@ namespace SiWoC.Stackopolis.ClassicGrid
         [SerializeField] Button goButton;
         [SerializeField] Button yesScrapButton;
         [SerializeField] Button dontScrapButton;
-        [SerializeField] float efficiencyThreshold = 0.8f;
+        [SerializeField] float efficiencyThreshold = 0.74f;
         [SerializeField] Color positiveColor = new Color32(0x4F, 0xC8, 0x93, 0xFF);
         [SerializeField] Color cautionColor = new Color32(0xE8, 0x7E, 0x5D, 0xFF);
+        [SerializeField] ScalePulse badgeEarnedDecoration;
 
         CityState city;
         TowerType selectedTowerType = TowerType.Residential;
@@ -49,10 +51,21 @@ namespace SiWoC.Stackopolis.ClassicGrid
         string confirmScrapNewText = "Are you sure you want to scrap this new tower?";
         string confirmScrapExistingFormat = "Are you sure you want place your new tower here and scrap the existing tower?\nThis will take the city population\nfrom {0} to {1}.";
 
+        void OnEnable()
+        {
+            RewardsService.Instance.BadgesEarned += OnBadgesEarned;
+        }
+
+        void OnDisable()
+        {
+            RewardsService.Instance.BadgesEarned -= OnBadgesEarned;
+        }
+
         void Start()
         {
             city = CityState.FromJson(Settings.LoadClassicCityJson());
             confirmScrapPanel.SetActive(false);
+            badgeEarnedDecoration.gameObject.SetActive(false);
 
             for (int i = 0; i < cells.Length; i++)
                 cells[i].Bind(OnCellClicked);
@@ -136,6 +149,8 @@ namespace SiWoC.Stackopolis.ClassicGrid
             if (confirmKind == ConfirmScrapKind.ScrapNew)
             {
                 HideConfirmScrap();
+                TowerStats pending = BuildSession.Instance.PendingTower;
+                RewardsService.Instance.ReportScrap(pending.TowerType, pending.Efficiency);
                 BuildSession.Instance.ClearPendingTower();
                 EnterSelectMode();
                 return;
@@ -143,6 +158,10 @@ namespace SiWoC.Stackopolis.ClassicGrid
 
             GridCell cell = pendingReplaceCell;
             HideConfirmScrap();
+            CityState.Lot lot = city.GetLot(cell.X, cell.Y);
+            TowerStats scrapped = new TowerStats(lot.TowerType, lot.Floors, lot.Population, lot.HasRoof);
+            Debug.Log("scrapped.Efficiency:" +  scrapped.Efficiency);
+            RewardsService.Instance.ReportScrap(scrapped.TowerType, scrapped.Efficiency);
             PlacePendingOn(cell);
         }
 
@@ -156,6 +175,12 @@ namespace SiWoC.Stackopolis.ClassicGrid
             GameFlow.Instance.Back();
         }
 
+        void OnBadgesEarned()
+        {
+            badgeEarnedDecoration.gameObject.SetActive(true);
+            badgeEarnedDecoration.Pulse();
+        }
+
         void OnCellClicked(GridCell cell)
         {
             if (!placing)
@@ -164,7 +189,7 @@ namespace SiWoC.Stackopolis.ClassicGrid
                 return;
             }
 
-            PendingTower pending = BuildSession.Instance.PendingTower;
+            TowerStats pending = BuildSession.Instance.PendingTower;
             if (!rules.CanPlace(pending.TowerType, cell.X, cell.Y, city))
                 return;
 
@@ -184,7 +209,7 @@ namespace SiWoC.Stackopolis.ClassicGrid
             if (!lot.Occupied)
                 return;
 
-            PendingTower info = new PendingTower(lot.TowerType, lot.Floors, lot.Population, lot.HasRoof);
+            TowerStats info = new TowerStats(lot.TowerType, lot.Floors, lot.Population, lot.HasRoof);
             miniature.sprite = visuals.Miniature(lot.TowerType);
             currentTowerInfoText.text = string.Format(towerInfoFormat, info.TowerType, info.Population, info.Efficiency);
             ShowCurrentTowerInfoPanel();
@@ -192,7 +217,7 @@ namespace SiWoC.Stackopolis.ClassicGrid
 
         void PlacePendingOn(GridCell cell)
         {
-            PendingTower pending = BuildSession.Instance.PendingTower;
+            TowerStats pending = BuildSession.Instance.PendingTower;
             city.Place(cell.X, cell.Y, pending.TowerType, pending.Floors, pending.Population, pending.HasRoof);
             cell.SetTowerSquare(visuals.GridSquare(pending.TowerType));
             Settings.SaveClassicCity(city.ToJson());
@@ -200,7 +225,7 @@ namespace SiWoC.Stackopolis.ClassicGrid
             EnterSelectMode();
         }
 
-        void OpenConfirmReplaceExisting(GridCell cell, CityState.Lot lot, PendingTower pending)
+        void OpenConfirmReplaceExisting(GridCell cell, CityState.Lot lot, TowerStats pending)
         {
             confirmKind = ConfirmScrapKind.ReplaceExisting;
             pendingReplaceCell = cell;
@@ -213,7 +238,7 @@ namespace SiWoC.Stackopolis.ClassicGrid
         /// <summary>
         /// Higher tier always wins. Same tier uses absolute population.
         /// </summary>
-        static bool ReplaceIsPositive(PendingTower pending, CityState.Lot lot)
+        static bool ReplaceIsPositive(TowerStats pending, CityState.Lot lot)
         {
             int pendingTier = (int)pending.TowerType;
             int lotTier = (int)lot.TowerType;
@@ -253,7 +278,7 @@ namespace SiWoC.Stackopolis.ClassicGrid
         {
             placing = true;
             HideConfirmScrap();
-            PendingTower pending = BuildSession.Instance.PendingTower;
+            TowerStats pending = BuildSession.Instance.PendingTower;
             selectedTowerType = pending.TowerType;
 
             SetTypeToggleOn(pending.TowerType);
