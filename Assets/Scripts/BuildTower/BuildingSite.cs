@@ -91,6 +91,8 @@ namespace SiWoC.Stackopolis.BuildTower
         public float MetersPerFloor => metersPerFloor;
         public TowerStatus Status => BuildStatus();
         public Block Top => tower.Count > 0 ? tower[tower.Count - 1] : null;
+        /// <summary>Standing blocks from the bottom up; the roof is last once placed.</summary>
+        public IReadOnlyList<Block> Blocks => tower;
         /// <summary>Speed bonus window is counting down (slider visible).</summary>
         public bool BonusStreakActive => bonusStreakRemaining > 0f;
         /// <summary>0..1 fill for the bonus streak timer slider.</summary>
@@ -216,7 +218,7 @@ namespace SiWoC.Stackopolis.BuildTower
                     under = tower[tower.Count - 1];
                     block.perfect = IsPerfect(block, under);
                     if (block.perfect)
-                        SnapPerfectX(block, under);
+                        SnapPerfect(block, under);
                 }
 
                 Collider2D support = under ? under.GetComponent<Collider2D>() : dropZone;
@@ -750,7 +752,8 @@ namespace SiWoC.Stackopolis.BuildTower
             Collider2D below = under.GetComponent<Collider2D>();
             float bottom = above.bounds.min.y;
             float top = below.bounds.max.y;
-            bool supported = bottom > top - supportOverlap;
+            // High enough to rest on the floor below, and centred over it.
+            bool supported = bottom > top - supportOverlap && block.IsOver(under);
             //Debug.Log($"IsSupported {block.name} on {under.name} bottom={bottom:0.000} top={top:0.000} overlap={supportOverlap} {supported}", block);
             return supported;
         }
@@ -771,7 +774,7 @@ namespace SiWoC.Stackopolis.BuildTower
                 return 0;
 
             Collider2D dropped = block.GetComponent<Collider2D>();
-            float offset = Mathf.Abs(dropped.bounds.center.x - support.bounds.center.x);
+            float offset = Mathf.Abs(Block.LateralOffset(dropped, support));
             if (offset <= perfectSlack)
                 return perfectPopulation;
 
@@ -810,29 +813,35 @@ namespace SiWoC.Stackopolis.BuildTower
             PerfectBonusAwarded?.Invoke(seamCenter, receivedBonus);
         }
 
+        /// <summary>
+        /// Perfect when the block's corners meet the corners of the floor below within the slack,
+        /// measured along that floor's own axis so a leaning tower is judged the same as a straight one.
+        /// </summary>
         bool IsPerfect(Block block, Block under)
         {
             Collider2D dropped = block.GetComponent<Collider2D>();
             Collider2D below = under.GetComponent<Collider2D>();
-            float delta = Mathf.Abs(dropped.bounds.center.x - below.bounds.center.x);
+            float delta = Mathf.Abs(Block.LateralOffset(dropped, below));
             bool perfect = delta <= perfectSlack;
             //Debug.Log($"IsPerfect {block.name} delta={delta:0.000} slack={perfectSlack} {perfect}", block);
             return perfect;
         }
 
-        void SnapPerfectX(Block block, Block under)
+        /// <summary>
+        /// Slides the block along the floor below until it sits flush, and stops its motion along that axis.
+        /// </summary>
+        void SnapPerfect(Block block, Block under)
         {
             Rigidbody2D body = block.GetComponent<Rigidbody2D>();
             Collider2D dropped = block.GetComponent<Collider2D>();
             Collider2D below = under.GetComponent<Collider2D>();
-            float deltaX = below.bounds.center.x - dropped.bounds.center.x;
+            Vector2 axis = below.transform.right;
+            float offset = Block.LateralOffset(dropped, below);
 
-            Vector2 position = body.position;
-            position.x += deltaX;
-            body.position = position;
+            body.position -= axis * offset;
 
             Vector2 velocity = body.linearVelocity;
-            velocity.x = 0f;
+            velocity -= axis * Vector2.Dot(velocity, axis);
             body.linearVelocity = velocity;
         }
     }

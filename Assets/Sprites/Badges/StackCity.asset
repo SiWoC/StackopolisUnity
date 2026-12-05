@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 960135767f472fb47905eeb0498a182d, type: 3}
+  m_Name: StackCity
+  m_EditorClassIdentifier: Assembly-CSharp::SiWoC.Stackopolis.Rewards.BadgeDefinition
+  id: stack-city
+  title: Stack City
+  description: Build a city with a population of 4000 or more
+  hideDescription: 0
+  icon: {fileID: 21300000, guid: a437b7880b01c2243a000daf78415600, type: 3}
+  ruleKind: 9
+  intThreshold: 4000
+  floatThreshold: 0
+  towerType: 0

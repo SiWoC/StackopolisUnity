@@ -9,6 +9,8 @@
         ScrapCount,
         ScrapEfficiency,
         BlueCap,
-        Moon
+        Moon,
+        BottomOnlyStreak,
+        Population
     }
 }

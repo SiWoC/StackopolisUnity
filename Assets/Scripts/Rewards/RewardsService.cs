@@ -42,6 +42,11 @@ namespace SiWoC.Stackopolis.Rewards
             TryUnlockMatching(BadgeRuleKind.Floors, def => floors >= def.intThreshold);
         }
 
+        public void ReportPopulation(int population)
+        {
+            TryUnlockMatching(BadgeRuleKind.Population, def => population >= def.intThreshold);
+        }
+
         public void ReportHeight(float meters)
         {
             TryUnlockMatching(BadgeRuleKind.Height, def => meters >= def.floatThreshold);
@@ -66,9 +71,24 @@ namespace SiWoC.Stackopolis.Rewards
             _ = towerType;
         }
 
-        public void ReportBlueCap(int topBlueCount)
+        /// <summary>
+        /// One finished tower: <paramref name="topMainMiddleCount"/> is the run of main-variant
+        /// middles directly under the roof. Unlocks for the badge's tower type at its threshold.
+        /// </summary>
+        public void ReportBlueCap(TowerType towerType, int topMainMiddleCount)
         {
-            TryUnlockMatching(BadgeRuleKind.BlueCap, def => topBlueCount >= def.intThreshold);
+            TryUnlockMatching(
+                BadgeRuleKind.BlueCap,
+                def => def.towerType == towerType && topMainMiddleCount >= def.intThreshold);
+        }
+
+        /// <summary>
+        /// <paramref name="count"/> is the number of runs in a row that ended in game over
+        /// with only the bottom standing.
+        /// </summary>
+        public void ReportBottomOnlyStreak(int count)
+        {
+            TryUnlockMatching(BadgeRuleKind.BottomOnlyStreak, def => count >= def.intThreshold);
         }
 
         public void ReportMoon()

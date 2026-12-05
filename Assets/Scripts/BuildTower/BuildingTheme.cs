@@ -60,7 +60,16 @@ namespace SiWoC.Stackopolis.BuildTower
         public Sprite GetRoof(int index) => GetAt(roofSprites, index);
 
         public Sprite GetBottom(TowerType towerType) => GetBottom(BottomIndex(towerType));
-        public Sprite GetMiddle(TowerType towerType) => GetMiddle(MiddleIndex(towerType));
+        /// <summary>
+        /// Next middle for the tower type. <paramref name="alternate"/> is true when it is the type's alternate variant.
+        /// </summary>
+        public Sprite GetMiddle(TowerType towerType, out bool alternate)
+        {
+            int index = MiddleIndex(towerType);
+            alternate = towerType == TowerType.Commercial && index == commercialMiddleAlternateIndex;
+            return GetMiddle(index);
+        }
+
         public Sprite GetPerfectMiddle(TowerType towerType) => GetMiddle(PerfectMiddleIndex(towerType));
         public Sprite GetRoof(TowerType towerType) => GetRoof(RoofIndex(towerType));
 

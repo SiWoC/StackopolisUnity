@@ -220,6 +220,7 @@ namespace SiWoC.Stackopolis.ClassicGrid
             TowerStats pending = BuildSession.Instance.PendingTower;
             city.Place(cell.X, cell.Y, pending.TowerType, pending.Floors, pending.Population, pending.HasRoof);
             cell.SetTowerSquare(visuals.GridSquare(pending.TowerType));
+            RewardsService.Instance.ReportPopulation(city.Population);
             Settings.SaveClassicCity(city.ToJson());
             BuildSession.Instance.ClearPendingTower();
             EnterSelectMode();

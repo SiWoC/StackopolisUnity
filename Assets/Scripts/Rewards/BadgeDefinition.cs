@@ -20,7 +20,7 @@ namespace SiWoC.Stackopolis.Rewards
         public int intThreshold;
         [Tooltip("Height meters, scrap efficiency (0-1), etc.")]
         public float floatThreshold;
-        [Tooltip("Used by PerfectTower (and later type-specific scrap rules).")]
+        [Tooltip("Used by PerfectTower and BlueCap (and later type-specific scrap rules).")]
         public TowerType towerType;
     }
 }

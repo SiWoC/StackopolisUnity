@@ -195,6 +195,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SiWoC.Stackopolis.Rewards.RewardsService
   badges:
+  - {fileID: 11400000, guid: f7017503fa5f5d84c9027cc058a1ab18, type: 2}
+  - {fileID: 11400000, guid: f2eea837360ca494ea1e1b0ec6440122, type: 2}
+  - {fileID: 11400000, guid: 683178321e029a647bfc244f28901e0a, type: 2}
   - {fileID: 11400000, guid: c04eac9fab2a5434db821fa2d61aab48, type: 2}
   - {fileID: 11400000, guid: 3d1439f13f5815e47944a8cb73516ba6, type: 2}
   - {fileID: 11400000, guid: c58fe5cf2e919a64a9dfa989870192da, type: 2}
@@ -204,6 +207,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d8501ffb0691d1f4081b947eb3252263, type: 2}
   - {fileID: 11400000, guid: 1385359202d5aeb469500bb62869529e, type: 2}
   - {fileID: 11400000, guid: 01a473d329f4aaf4a8b5a96010d52a73, type: 2}
+  - {fileID: 11400000, guid: 411a4afaa246da7488b06422a7a1761f, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

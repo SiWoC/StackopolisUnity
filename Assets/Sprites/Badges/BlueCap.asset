@@ -18,6 +18,6 @@ MonoBehaviour:
   hideDescription: 1
   icon: {fileID: 21300000, guid: b60587e4b61751b4aa922d9212e5b661, type: 3}
   ruleKind: 6
-  intThreshold: 0
+  intThreshold: 3
   floatThreshold: 0
   towerType: 1

@@ -26,10 +26,13 @@ namespace SiWoC.Stackopolis.BuildTower
         public Block CreateMiddle()
         {
             BuildingTheme theme = buildSession.CurrentTheme;
+            bool alternate = false;
             Sprite sprite = UseTowerTypeSprite()
-                ? theme.GetMiddle(buildSession.TowerTypeToBuild)
+                ? theme.GetMiddle(buildSession.TowerTypeToBuild, out alternate)
                 : theme.GetRandomMiddle();
-            return Create(sprite, BlockType.Middle);
+            Block block = Create(sprite, BlockType.Middle);
+            block.alternate = alternate;
+            return block;
         }
 
         public Block CreateRoof()
