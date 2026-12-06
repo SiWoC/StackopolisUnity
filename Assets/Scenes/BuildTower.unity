@@ -2940,7 +2940,7 @@ MonoBehaviour:
   pixelSize: 5
   duration: 5
   maxSpeed: 5
-  sortingOrder: 20
+  sortingOrder: 1000
 --- !u!4 &1096017034
 Transform:
   m_ObjectHideFlags: 0
@@ -3202,7 +3202,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 999
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: aeacaeb1c836db6468a91be2cb7ede49, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -3745,7 +3745,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1000
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: a11ed10c04e445246887a688cb766991, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -5089,7 +5089,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 999
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 8950ade678379904f969870e1e366bcb, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
