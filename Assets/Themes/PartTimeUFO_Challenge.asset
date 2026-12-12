@@ -10,35 +10,34 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e503d0a7abb6ecd4c9eea21ef027da0f, type: 3}
-  m_Name: Cyberpunk
+  m_Name: PartTimeUFO_Challenge
   m_EditorClassIdentifier: Assembly-CSharp::SiWoC.Stackopolis.BuildTower.BuildingTheme
-  themeName: 
+  themeName: Parttime UFO Challenge
   bottomSprites:
-  - {fileID: 21300000, guid: 43341006d5d790f41ba00f7b36f92ce2, type: 3}
+  - {fileID: 21300000, guid: d3d5cb1393c301c47b128790210bc86d, type: 3}
   middleSprites:
-  - {fileID: 21300000, guid: 93b16237b2651c74bbbafa4c78972a88, type: 3}
-  roofSprites:
-  - {fileID: 21300000, guid: 4cc8cd7f4ad86de409917cc5c8d5a5f7, type: 3}
+  - {fileID: 21300000, guid: 70296d8105d0a244fa36e12842940c58, type: 3}
+  roofSprites: []
   residentialBottomIndex: 0
-  commercialBottomIndex: -1
-  officeBottomIndex: -1
-  luxuryBottomIndex: -1
+  commercialBottomIndex: 1
+  officeBottomIndex: 2
+  luxuryBottomIndex: 3
   residentialMiddleIndex: 0
   residentialMiddlePerfectIndex: -1
-  commercialMiddleIndex: -1
+  commercialMiddleIndex: 1
   commercialMiddlePerfectIndex: -1
-  commercialMiddleAlternateIndex: -1
+  commercialMiddleAlternateIndex: 4
   commercialMiddleAlternatePerfectIndex: -1
-  officeMiddleIndex: -1
+  officeMiddleIndex: 2
   officeMiddlePerfectIndex: -1
-  luxuryMiddleIndex: -1
+  luxuryMiddleIndex: 3
   luxuryMiddlePerfectIndex: -1
   residentialRoofIndex: 0
-  commercialRoofIndex: -1
-  officeRoofIndex: -1
-  luxuryRoofIndex: -1
+  commercialRoofIndex: 1
+  officeRoofIndex: 2
+  luxuryRoofIndex: 3
   propSprites: []
-  background: {fileID: 0}
+  background: {fileID: 21300000, guid: c4f182ba85ef9fb4fad974b15f25bbc1, type: 3}
   gradient1: {fileID: 0}
   tile2: {fileID: 0}
   tile2Count: 1

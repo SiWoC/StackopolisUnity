@@ -57,7 +57,10 @@ namespace SiWoC.Stackopolis.BuildTower
 
         Block Create(Sprite sprite, BlockType type)
         {
-            GameObject blockObject = Instantiate(floorPrefab);
+            BlockProfile profile = buildSession.ProfileFor(type);
+            GameObject prefab = profile && profile.prefabOverride ? profile.prefabOverride : floorPrefab;
+
+            GameObject blockObject = Instantiate(prefab);
             blockObject.name = sprite.name;
             blockObject.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
 
@@ -68,17 +71,25 @@ namespace SiWoC.Stackopolis.BuildTower
 
             Bounds shape = ColliderBounds(sprite);
             BoxCollider2D box = blockObject.GetComponent<BoxCollider2D>();
-            box.size = shape.size;
-            box.offset = shape.center;
+            if (box)
+            {
+                box.size = shape.size;
+                box.offset = shape.center;
+            }
 
             // The block hangs from the top of its collider, above the collider's centre.
             Transform blockHang = blockObject.transform.Find("Hang");
-            blockHang.localPosition = new Vector3(shape.center.x, shape.max.y, 0f);
+            if (blockHang)
+                blockHang.localPosition = new Vector3(shape.center.x, shape.max.y, 0f);
 
             Rigidbody2D body = blockObject.GetComponent<Rigidbody2D>();
             body.bodyType = RigidbodyType2D.Kinematic;
             body.linearVelocity = Vector2.zero;
             body.angularVelocity = 0f;
+
+            Collider2D collider = box ? box : blockObject.GetComponent<Collider2D>();
+            if (profile)
+                profile.Apply(body, collider);
 
             Block block = blockObject.GetComponent<Block>();
             block.type = type;

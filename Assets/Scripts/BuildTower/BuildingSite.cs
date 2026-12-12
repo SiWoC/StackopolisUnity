@@ -222,12 +222,15 @@ namespace SiWoC.Stackopolis.BuildTower
                 }
 
                 Collider2D support = under ? under.GetComponent<Collider2D>() : dropZone;
-                int gained = PopulationFor(block, support);
+                BuildSession session = BuildSession.Instance;
+                int gained = session.ShowPopulation ? PopulationFor(block, support) : 0;
                 if (block.perfect)
                 {
                     accuracyPerfectCount++;
                     RewardsService.Instance.ReportPerfectStreak(accuracyPerfectCount);
-                    if (block.type != BlockType.Roof)
+                    if (session.ShowStreakTimer
+                        && session.ShowPopulation
+                        && block.type != BlockType.Roof)
                     {
                         gained = TakePerfectBonusPopulation();
                         RecordPerfectBonusAward(block, under, gained);
@@ -239,7 +242,7 @@ namespace SiWoC.Stackopolis.BuildTower
                 }
 
                 population += gained;
-                if (gained > 0)
+                if (session.ShowPopulation && gained > 0)
                     populationSpawner.Spawn(block, gained);
                 Debug.Log($"Tower add {block.name} {block.type} perfect={block.perfect} accuracy={accuracyPerfectCount} bonusExtra={bonusExtra} count={tower.Count + 1} fallen={fallenFloors} population={population}", block);
                 tower.Add(block);
@@ -251,7 +254,8 @@ namespace SiWoC.Stackopolis.BuildTower
                     if (block.type == BlockType.Middle)
                         ApplyPerfectMiddleSprite(block);
                     PlayLanding(perfect);
-                    perfectConfetti.Burst(block, under);
+                    if (session.ShowConfetti)
+                        perfectConfetti.Burst(block, under);
                 }
             }
             else

@@ -30,12 +30,12 @@ namespace SiWoC.Stackopolis.BuildTower
         [SerializeField] AudioSource craneSource;
         [SerializeField] AudioClip craneFirst;
         [SerializeField] AudioClip craneRepositioning;
-        [Tooltip("World Y from FloorHangPoint up to CraneAndCart.")]
+        [Tooltip("World Y from SpreadersHangPoint up to CraneAndCart.")]
         [SerializeField] float craneDistance = 2f;
         [SerializeField] Collider2D dropZone;
         [SerializeField] Transform hang;
-        [SerializeField] Transform floorHangPoint;
-        [SerializeField] Transform roofHangPoint;
+        [SerializeField] Transform spreadersHangPoint;
+        [SerializeField] Transform hookHangPoint;
         [SerializeField] GameObject cableHookAndSpreaders;
         [SerializeField] GameObject cableAndHook;
         [SerializeField] float amplitudeDegrees = 20f;
@@ -171,8 +171,8 @@ namespace SiWoC.Stackopolis.BuildTower
             if (!Mathf.Approximately(position.y, craneLowestPosition))
                 return;
 
-            // Air gap from FloorHangPoint down to DropZone at the first swing pose.
-            dropGap = floorHangPoint.position.y - dropZone.bounds.max.y;
+            // Air gap from SpreadersHangPoint down to DropZone at the first swing pose.
+            dropGap = spreadersHangPoint.position.y - dropZone.bounds.max.y;
             startTime = Time.time;
             Attach(blockFactory.CreateBottom());
             phase = Phase.Swinging;
@@ -405,7 +405,7 @@ namespace SiWoC.Stackopolis.BuildTower
             if (block.type == BlockType.Roof)
                 buildingSite.ClearBonusStreak();
 
-            Transform hangPoint = block.type == BlockType.Roof ? roofHangPoint : floorHangPoint;
+            Transform hangPoint = UsesSpreaders(block) ? spreadersHangPoint : hookHangPoint;
             Transform blockHang = block.transform.Find("Hang");
             block.transform.SetParent(hangPoint, false);
             block.transform.localRotation = Quaternion.identity;
@@ -414,9 +414,21 @@ namespace SiWoC.Stackopolis.BuildTower
 
         void ShowCable()
         {
-            bool roof = heldBlock == null || heldBlock.type == BlockType.Roof;
-            cableHookAndSpreaders.SetActive(!roof);
-            cableAndHook.SetActive(roof);
+            bool spreaders = heldBlock != null && UsesSpreaders(heldBlock);
+            cableHookAndSpreaders.SetActive(spreaders);
+            cableAndHook.SetActive(!spreaders);
+        }
+
+        /// <summary>
+        /// Challenge <see cref="BlockProfile.useSpreaders"/> when set; otherwise roof = hook, floors = spreaders.
+        /// </summary>
+        static bool UsesSpreaders(Block block)
+        {
+            BlockProfile profile = BuildSession.Instance.ProfileFor(block.type);
+            if (profile)
+                return profile.useSpreaders;
+
+            return block.type != BlockType.Roof;
         }
 
         bool PressedThisFrame()

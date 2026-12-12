@@ -51,6 +51,13 @@ namespace SiWoC.Stackopolis.BuildTower
         public Sprite moon6;
         public Sprite tile7;
 
+        [Header("Ambient Flyers")]
+        [Tooltip("Seconds between flyby spawn attempts.")]
+        public float flyerMinInterval = 18f;
+        public float flyerMaxInterval = 30f;
+        [Tooltip("Each kind has its own height window and weight. World Y is theme-authored for this sky stack.")]
+        public AltitudeFlyer[] altitudeFlyers;
+
         public Sprite GetRandomBottom() => GetRandom(bottomSprites);
         public Sprite GetRandomMiddle() => GetRandom(middleSprites);
         public Sprite GetRandomRoof() => GetRandom(roofSprites);

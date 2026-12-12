@@ -20,5 +20,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Rewards.unity
     guid: 05d3cbc92ae08f0479c2c86cbe40a9be
+  - enabled: 1
+    path: Assets/Scenes/Challenges.unity
+    guid: 603c8aae4676a424a88258c650d64277
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

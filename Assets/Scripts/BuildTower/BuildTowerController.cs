@@ -33,6 +33,7 @@ namespace SiWoC.Stackopolis.BuildTower
         [SerializeField] ScalePulse badgeEarnedDecoration;
 
         string heightFormat;
+        string heightFormatWithoutPopulation;
         string highScoreFormat;
         string populationBonusTextFormat;
         string populationBonusNotificationFormat;
@@ -42,6 +43,7 @@ namespace SiWoC.Stackopolis.BuildTower
         void Awake()
         {
             heightFormat = heightText.text;
+            heightFormatWithoutPopulation = StripFormatLinesWithPlaceholder(heightFormat, "{2}");
             highScoreFormat = highScoreText.text;
             populationBonusTextFormat = populationBonusText ? populationBonusText.text : "Perfect streak bonus +{0}";
             populationBonusNotificationFormat = populationBonusNotification ? populationBonusNotification.text : "Streak bonus +{0}";
@@ -127,7 +129,10 @@ namespace SiWoC.Stackopolis.BuildTower
 
         void OnTowerStatusChanged(TowerStatus status)
         {
-            heightText.text = string.Format(heightFormat, status.Floors, Mathf.RoundToInt(status.Meters), status.Population);
+            int meters = Mathf.RoundToInt(status.Meters);
+            heightText.text = BuildSession.Instance.ShowPopulation
+                ? string.Format(heightFormat, status.Floors, meters, status.Population)
+                : string.Format(heightFormatWithoutPopulation, status.Floors, meters);
             for (int i = 0; i < backupBlocks.Length; i++)
                 backupBlocks[i].SetActive(i < status.LivesRemaining);
 
@@ -194,6 +199,13 @@ namespace SiWoC.Stackopolis.BuildTower
 
         void RefreshPerfectStreakPanel()
         {
+            if (!BuildSession.Instance.ShowStreakTimer)
+            {
+                if (perfectStreakPanel.activeSelf)
+                    perfectStreakPanel.SetActive(false);
+                return;
+            }
+
             bool active = buildingSite.BonusStreakActive;
             if (perfectStreakPanel.activeSelf != active)
                 perfectStreakPanel.SetActive(active);
@@ -214,6 +226,9 @@ namespace SiWoC.Stackopolis.BuildTower
 
         void OnPerfectBonusAwarded(Vector3 seamWorldPoint, int receivedBonus)
         {
+            if (!BuildSession.Instance.ShowStreakTimer || !BuildSession.Instance.ShowPopulation)
+                return;
+
             ShowPopulationBonusNotification(seamWorldPoint, receivedBonus);
         }
 
@@ -275,6 +290,26 @@ namespace SiWoC.Stackopolis.BuildTower
         void HideBadgeEarnedDecoration()
         {
             badgeEarnedDecoration.gameObject.SetActive(false);
+        }
+
+        /// <summary>
+        /// Drops lines that contain the placeholder so Height can omit "{2} people".
+        /// </summary>
+        static string StripFormatLinesWithPlaceholder(string format, string placeholder)
+        {
+            if (string.IsNullOrEmpty(format))
+                return "{0} floors\n{1} m";
+
+            string[] lines = format.Replace("\r\n", "\n").Split('\n');
+            var kept = new System.Collections.Generic.List<string>(lines.Length);
+            for (int i = 0; i < lines.Length; i++)
+            {
+                if (lines[i].IndexOf(placeholder, System.StringComparison.Ordinal) >= 0)
+                    continue;
+                kept.Add(lines[i]);
+            }
+
+            return kept.Count > 0 ? string.Join("\n", kept) : "{0} floors\n{1} m";
         }
     }
 }

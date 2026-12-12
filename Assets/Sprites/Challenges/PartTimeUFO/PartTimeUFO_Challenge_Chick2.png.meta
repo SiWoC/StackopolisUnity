@@ -1,0 +1,270 @@
+fileFormatVersion: 2
+guid: c49437038dc097e4489dd04a3dff7488
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5829372841286986758
+    second: PartTimeUFO_Challenge_Chick2_0
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: 0.233
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PartTimeUFO_Challenge_Chick2_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 440
+        height: 396
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af397c34948e91fa0800000000000000
+      internalID: -5829372841286986758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape:
+    - - {x: -84, y: -190}
+      - {x: -69, y: -177}
+      - {x: -59, y: -163}
+      - {x: -44, y: -169}
+      - {x: -27, y: -169}
+      - {x: -4, y: -170}
+      - {x: 17, y: -170}
+      - {x: 39, y: -170}
+      - {x: 61, y: -163}
+      - {x: 69, y: -176}
+      - {x: 83, y: -190}
+      - {x: 94, y: -196}
+      - {x: 105, y: -198}
+      - {x: 127, y: -198}
+      - {x: 133, y: -197}
+      - {x: 153, y: -190}
+      - {x: 161, y: -184}
+      - {x: 175, y: -174}
+      - {x: 194, y: -155}
+      - {x: 205, y: -139}
+      - {x: 211, y: -124}
+      - {x: 214, y: -113}
+      - {x: 216, y: -97}
+      - {x: 215, y: -90}
+      - {x: 213, y: -79}
+      - {x: 202, y: -68}
+      - {x: 191, y: -63}
+      - {x: 189, y: -57}
+      - {x: 181, y: -46}
+      - {x: 179, y: -31}
+      - {x: 183, y: -30}
+      - {x: 184, y: -16}
+      - {x: 185, y: 5}
+      - {x: 180, y: 21}
+      - {x: 201, y: 34}
+      - {x: 211, y: 48}
+      - {x: 210, y: 57}
+      - {x: 218, y: 63}
+      - {x: 220, y: 76}
+      - {x: 220, y: 103}
+      - {x: 217, y: 110}
+      - {x: 208, y: 119}
+      - {x: 200, y: 123}
+      - {x: 184, y: 124}
+      - {x: 171, y: 120}
+      - {x: 165, y: 127}
+      - {x: 148, y: 118}
+      - {x: 144, y: 112}
+      - {x: 134, y: 125}
+      - {x: 128, y: 136}
+      - {x: 119, y: 148}
+      - {x: 109, y: 154}
+      - {x: 96, y: 166}
+      - {x: 86, y: 175}
+      - {x: 73, y: 180}
+      - {x: 64, y: 182}
+      - {x: 64, y: 185}
+      - {x: 47, y: 188}
+      - {x: 45, y: 195}
+      - {x: 32, y: 196}
+      - {x: 29, y: 198}
+      - {x: 14, y: 198}
+      - {x: 7, y: 197}
+      - {x: -1, y: 191}
+      - {x: -7, y: 196}
+      - {x: -15, y: 198}
+      - {x: -26, y: 198}
+      - {x: -28, y: 195}
+      - {x: -44, y: 195}
+      - {x: -47, y: 188}
+      - {x: -64, y: 184}
+      - {x: -73, y: 181}
+      - {x: -90, y: 173}
+      - {x: -98, y: 165}
+      - {x: -123, y: 142}
+      - {x: -127, y: 135}
+      - {x: -133, y: 124}
+      - {x: -143, y: 112}
+      - {x: -157, y: 122}
+      - {x: -165, y: 125}
+      - {x: -172, y: 122}
+      - {x: -201, y: 125}
+      - {x: -216, y: 114}
+      - {x: -220, y: 103}
+      - {x: -220, y: 93}
+      - {x: -218, y: 86}
+      - {x: -220, y: 71}
+      - {x: -220, y: 70}
+      - {x: -212, y: 54}
+      - {x: -198, y: 32}
+      - {x: -178, y: 20}
+      - {x: -186, y: -5}
+      - {x: -183, y: -15}
+      - {x: -185, y: -21}
+      - {x: -182, y: -31}
+      - {x: -179, y: -43}
+      - {x: -186, y: -51}
+      - {x: -191, y: -63}
+      - {x: -202, y: -69}
+      - {x: -211, y: -77}
+      - {x: -214, y: -85}
+      - {x: -217, y: -94}
+      - {x: -216, y: -110}
+      - {x: -212, y: -122}
+      - {x: -202, y: -143}
+      - {x: -196, y: -153}
+      - {x: -167, y: -180}
+      - {x: -158, y: -187}
+      - {x: -143, y: -193}
+      - {x: -129, y: -197}
+      - {x: -126, y: -198}
+      - {x: -105, y: -198}
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 1537655665
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      PartTimeUFO_Challenge_Chick2_0: -5829372841286986758
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

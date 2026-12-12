@@ -1,4 +1,5 @@
 using SiWoC.Stackopolis.BuildTower;
+using SiWoC.Stackopolis.Challenges;
 using UnityEngine;
 
 namespace SiWoC.Stackopolis.Globals
@@ -15,10 +16,13 @@ namespace SiWoC.Stackopolis.Globals
         [SerializeField] Difficulty difficulty = Difficulty.Hard;
         [Tooltip("Default theme for Build Tower. Assign on Boot; always available after Awake.")]
         [SerializeField] BuildingTheme currentTheme;
+        [SerializeField] ChallengeDefinition activeChallenge;
+
+        BuildingTheme defaultTheme;
 
         /// <summary>
         /// When true, the chosen <see cref="Difficulty"/> applies (Infinite).
-        /// When false, the run uses Hard (Classic for now).
+        /// When false, the run uses Hard (Classic / Challenge for now).
         /// </summary>
         public bool DifficultyActive { get; private set; } = true;
 
@@ -60,6 +64,26 @@ namespace SiWoC.Stackopolis.Globals
             }
         }
 
+        public ChallengeDefinition ActiveChallenge => activeChallenge;
+
+        /// <summary>
+        /// Challenge block feel for this role, or null when not in a challenge / role has no profile.
+        /// </summary>
+        public BlockProfile ProfileFor(BlockType type) =>
+            activeChallenge ? activeChallenge.ProfileFor(type) : null;
+
+        /// <summary>Infinite/Classic always; Challenge follows the definition flag.</summary>
+        public bool ShowPopulation =>
+            activeChallenge == null || activeChallenge.showPopulation;
+
+        /// <summary>Infinite/Classic always; Challenge follows the definition flag.</summary>
+        public bool ShowStreakTimer =>
+            activeChallenge == null || activeChallenge.showStreakTimer;
+
+        /// <summary>Infinite/Classic always; Challenge follows the definition flag.</summary>
+        public bool ShowConfetti =>
+            activeChallenge == null || activeChallenge.showConfetti;
+
         public bool HasPendingTower { get; private set; }
 
         public TowerStats PendingTower { get; private set; }
@@ -89,6 +113,7 @@ namespace SiWoC.Stackopolis.Globals
             Instance = this;
             DontDestroyOnLoad(gameObject);
             difficulty = Settings.GetDifficulty();
+            defaultTheme = currentTheme;
 
             if (Settings.TryLoadClassicPending(out TowerStats pending))
             {
@@ -102,6 +127,7 @@ namespace SiWoC.Stackopolis.Globals
             gameMode = GameMode.Infinite;
             DifficultyActive = true;
             difficulty = Settings.GetDifficulty();
+            ClearChallenge();
         }
 
         public void PrepareClassic()
@@ -109,6 +135,24 @@ namespace SiWoC.Stackopolis.Globals
             gameMode = GameMode.Classic;
             DifficultyActive = false;
             difficulty = Difficulty.Hard;
+            ClearChallenge();
+        }
+
+        public void PrepareChallenge(ChallengeDefinition definition)
+        {
+            gameMode = GameMode.Challenge;
+            DifficultyActive = false;
+            difficulty = Difficulty.Hard;
+            activeChallenge = definition;
+            if (definition && definition.theme)
+                currentTheme = definition.theme;
+        }
+
+        void ClearChallenge()
+        {
+            activeChallenge = null;
+            if (defaultTheme)
+                currentTheme = defaultTheme;
         }
     }
 }

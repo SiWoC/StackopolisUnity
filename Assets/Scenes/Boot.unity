@@ -131,6 +131,7 @@ GameObject:
   - component: {fileID: 1971554359}
   - component: {fileID: 1971554361}
   - component: {fileID: 1971554362}
+  - component: {fileID: 1971554363}
   m_Layer: 0
   m_Name: App
   m_TagString: Untagged
@@ -182,6 +183,7 @@ MonoBehaviour:
   towerTypeToBuild: 0
   difficulty: 2
   currentTheme: {fileID: 11400000, guid: 435807b282a9bf24d974acc3ccc946b3, type: 2}
+  activeChallenge: {fileID: 0}
 --- !u!114 &1971554362
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -208,6 +210,20 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 1385359202d5aeb469500bb62869529e, type: 2}
   - {fileID: 11400000, guid: 01a473d329f4aaf4a8b5a96010d52a73, type: 2}
   - {fileID: 11400000, guid: 411a4afaa246da7488b06422a7a1761f, type: 2}
+--- !u!114 &1971554363
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1971554358}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dcaaedc3bb000c842b2b84495f9bcd99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SiWoC.Stackopolis.Challenges.ChallengesService
+  challenges:
+  - {fileID: 11400000, guid: 62aa3b7d7d785754abd3a7241c53ec3d, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

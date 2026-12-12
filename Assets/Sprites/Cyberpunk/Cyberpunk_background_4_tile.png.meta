@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 43341006d5d790f41ba00f7b36f92ce2
+guid: 400abbeec9e59b74f8e6c10df72d15bb
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6617242235326655293
-    second: Cyberpunk_Bottom_R.iso_0
+      213: 7565851734725841413
+    second: Cyberpunk_background_4_tile_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -53,11 +53,11 @@ TextureImporter:
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 0
+  spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationMethod: 0
-  spriteTessellationDetail: 0
+  spriteTessellationDetail: -1
   spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
@@ -115,37 +115,33 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Cyberpunk_Bottom_R.iso_0
+      name: Cyberpunk_background_4_tile_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 440
-        height: 244
+        width: 768
+        height: 1376
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d3b6b5dd0ca25db50800000000000000
-      internalID: 6617242235326655293
+      spriteID: 5025b9f211e4ff860800000000000000
+      internalID: 7565851734725841413
       vertices: []
       indices: 
       edges: []
       weights: []
     outline: []
     customData: 
-    physicsShape:
-    - - {x: -220, y: -122}
-      - {x: 220, y: -122}
-      - {x: 220, y: 105}
-      - {x: -220, y: 105}
+    physicsShape: []
     bones: []
     spriteID: 5e97eb03825dee720800000000000000
-    internalID: 1537655665
+    internalID: 0
     vertices: []
     indices: 
     edges: []
@@ -154,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Cyberpunk_Bottom_R.iso_0: 6617242235326655293
+      Cyberpunk_background_4_tile_0: 7565851734725841413
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

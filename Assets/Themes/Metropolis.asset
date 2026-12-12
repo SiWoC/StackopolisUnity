@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e503d0a7abb6ecd4c9eea21ef027da0f, type: 3}
-  m_Name: MetropolisTheme
+  m_Name: Metropolis
   m_EditorClassIdentifier: Assembly-CSharp::SiWoC.Stackopolis.BuildTower.BuildingTheme
   themeName: Metropolis
   bottomSprites:
@@ -63,3 +63,18 @@ MonoBehaviour:
   gradient5: {fileID: 21300000, guid: bbbe74f9a97de154abbfc273e8b0da1b, type: 3}
   moon6: {fileID: 21300000, guid: 4e4e7e7e4b55b8849808291da478dedc, type: 3}
   tile7: {fileID: 21300000, guid: 32bb3dada7a950949b8b309f09b607fb, type: 3}
+  flyerMinInterval: 18
+  flyerMaxInterval: 30
+  altitudeFlyers:
+  - prefab: {fileID: -6956511726769931588, guid: e464bb57982f5a34ab20d4753c362c2b, type: 3}
+    weight: 0.65
+    speedMin: 1.5
+    speedMax: 3
+    minHeight: 0
+    maxHeight: 50
+  - prefab: {fileID: -1885879086900342986, guid: c8ace2fd3f3b7fc4f9eb03783afdabb5, type: 3}
+    weight: 0.35
+    speedMin: 0.5
+    speedMax: 1
+    minHeight: 0
+    maxHeight: 70

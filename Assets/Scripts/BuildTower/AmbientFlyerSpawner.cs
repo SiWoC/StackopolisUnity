@@ -1,10 +1,12 @@
 using System.Collections.Generic;
+using SiWoC.Stackopolis.Globals;
 using UnityEngine;
 
 namespace SiWoC.Stackopolis.BuildTower
 {
     /// <summary>
     /// One flyby kind with its own speed, weight, and world-Y window.
+    /// Configured on <see cref="BuildingTheme"/>.
     /// </summary>
     [System.Serializable]
     public class AltitudeFlyer
@@ -28,19 +30,12 @@ namespace SiWoC.Stackopolis.BuildTower
 
     /// <summary>
     /// Periodically spawns a flyby across the camera view.
+    /// Timing and flyer kinds come from <see cref="BuildSession.CurrentTheme"/>.
     /// Spawn Y is at or above the starting camera center, within the current view, and inside that kind's height window.
     /// Flyers place themselves fully outside the view on X.
     /// </summary>
     public class AmbientFlyerSpawner : MonoBehaviour
     {
-        [Header("Timing")]
-        [SerializeField] float minInterval = 8f;
-        [SerializeField] float maxInterval = 18f;
-
-        [Header("Flyers")]
-        [Tooltip("Each kind has its own height window and weight.")]
-        [SerializeField] AltitudeFlyer[] altitudeFlyers;
-
         [Header("Refs")]
         [SerializeField] Camera viewCamera;
 
@@ -112,14 +107,16 @@ namespace SiWoC.Stackopolis.BuildTower
 
         void ScheduleNext()
         {
-            float min = Mathf.Max(0.1f, minInterval);
-            float max = Mathf.Max(min, maxInterval);
+            BuildingTheme theme = BuildSession.Instance.CurrentTheme;
+            float min = Mathf.Max(0.1f, theme.flyerMinInterval);
+            float max = Mathf.Max(min, theme.flyerMaxInterval);
             nextSpawnAt = Time.time + Random.Range(min, max);
         }
 
         void SpawnOne()
         {
             choices.Clear();
+            AltitudeFlyer[] altitudeFlyers = BuildSession.Instance.CurrentTheme.altitudeFlyers;
             if (altitudeFlyers != null)
             {
                 for (int i = 0; i < altitudeFlyers.Length; i++)

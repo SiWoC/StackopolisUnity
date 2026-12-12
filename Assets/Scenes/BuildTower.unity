@@ -1339,7 +1339,7 @@ GameObject:
   m_Component:
   - component: {fileID: 696109839}
   m_Layer: 0
-  m_Name: RoofHangPoint
+  m_Name: HookHangPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3798,8 +3798,8 @@ MonoBehaviour:
   craneDistance: 2
   dropZone: {fileID: 844987284}
   hang: {fileID: 828332700}
-  floorHangPoint: {fileID: 1808954689}
-  roofHangPoint: {fileID: 696109839}
+  spreadersHangPoint: {fileID: 1808954689}
+  hookHangPoint: {fileID: 696109839}
   cableHookAndSpreaders: {fileID: 1314038896}
   cableAndHook: {fileID: 1811450139}
   amplitudeDegrees: 20
@@ -4475,21 +4475,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8054cfbd2219d8c4d964d191a73b2e4d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SiWoC.Stackopolis.BuildTower.AmbientFlyerSpawner
-  minInterval: 18
-  maxInterval: 30
-  altitudeFlyers:
-  - prefab: {fileID: -6956511726769931588, guid: e464bb57982f5a34ab20d4753c362c2b, type: 3}
-    weight: 0.65
-    speedMin: 1.5
-    speedMax: 3
-    minHeight: 0
-    maxHeight: 50
-  - prefab: {fileID: -1885879086900342986, guid: c8ace2fd3f3b7fc4f9eb03783afdabb5, type: 3}
-    weight: 0.35
-    speedMin: 0.5
-    speedMax: 1
-    minHeight: 0
-    maxHeight: 70
   viewCamera: {fileID: 519420031}
 --- !u!4 &1639334007
 Transform:
@@ -4988,7 +4973,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1808954689}
   m_Layer: 0
-  m_Name: FloorHangPoint
+  m_Name: SpreadersHangPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

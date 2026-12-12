@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a8ce87b1625a254d87b6c07d136f656, type: 3}
+  m_Name: PartTimeUFO
+  m_EditorClassIdentifier: Assembly-CSharp::SiWoC.Stackopolis.Challenges.ChallengeDefinition
+  id: part-time-ufo
+  title: Part Time UFO
+  description: 'A tribute to the Part Time UFO
+
+    Toy shop challenge'
+  icon: {fileID: 21300000, guid: 282bf86b766e08047831537853939ee9, type: 3}
+  theme: {fileID: 11400000, guid: 62a3abaa1d06cd946b7698e53891201d, type: 2}
+  bottomProfile: {fileID: 0}
+  middleProfile: {fileID: 11400000, guid: cc487b5e4521aa14eaa79ce839f230eb, type: 2}
+  roofProfile: {fileID: 0}
+  targetMiddleCount: 10
+  showPopulation: 0
+  showStreakTimer: 0
+  showConfetti: 0
